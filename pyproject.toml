@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vehicle-route-optimizer"
+version = "1.0.0"
+description = "Vehicle route optimizer from scratch: capacity- and time-window-constrained delivery routing with nearest-neighbour + 2-opt, simulated annealing, a genetic algorithm, and an exact brute-force solver for tiny instances, plus SVG route maps and a seeded ground-truth benchmark. Standard library only, fully offline, fictional instances only."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+vrp = "vrp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
